@@ -156,7 +156,6 @@ def main():
         if not tate:
             vy = -vy
 
-        bb_rct.clamp_ip(screen.get_rect())
         screen.blit(bb_img, bb_rct)
 
         # 練習4：衝突判定
