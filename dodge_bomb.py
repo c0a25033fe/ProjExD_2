@@ -2,6 +2,7 @@
 import os
 import random
 import sys
+import time
 
 import pygame as pg
 
@@ -36,6 +37,35 @@ def check_bound(obj_rct: pg.Rect) -> tuple[bool, bool]:
         tate = False
 
     return yoko, tate
+
+# 追加機能1：ゲームオーバー画面
+def gameover(screen: pg.Surface) -> None:
+    """
+    ゲームオーバー画面を5秒間表示する関数
+    引数：ゲーム画面のSurface
+    戻り値：なし
+    """
+    # 黒色の半透明Surfaceを生成
+    gameover_img = pg.Surface((WIDTH, HEIGHT))
+    gameover_img.fill((0, 0, 0))
+    gameover_img.set_alpha(200)
+
+    # Game Overの文字を生成
+    font = pg.font.Font(None, 100)
+    txt = font.render("Game Over", True, (255, 255, 255))
+    txt_rct = txt.get_rect(center=(WIDTH // 2, HEIGHT // 2))
+
+    # 泣いているこうかとんの画像を生成
+    kk_img = pg.image.load("fig/8.png")
+
+    # 画面への描画
+    gameover_img.blit(txt, txt_rct)
+    gameover_img.blit(kk_img, (WIDTH // 2 - 300, HEIGHT // 2 - 50))
+    gameover_img.blit(kk_img, (WIDTH // 2 + 200, HEIGHT // 2 - 50))
+    screen.blit(gameover_img, (0, 0))
+
+    pg.display.update()
+    time.sleep(5)
 
 
 def main():
@@ -103,6 +133,7 @@ def main():
 
         # 練習4：こうかとんと爆弾の衝突判定
         if kk_rct.colliderect(bb_rct):
+            gameover(screen)  # 追加機能1
             return
 
         pg.display.update()
