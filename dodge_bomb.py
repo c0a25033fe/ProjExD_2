@@ -1,3 +1,4 @@
+
 import os
 import random
 import sys
@@ -16,6 +17,25 @@ DELTA = {
 }
 
 os.chdir(os.path.dirname(os.path.abspath(__file__)))
+
+
+# 練習3：画面内判定関数
+def check_bound(obj_rct: pg.Rect) -> tuple[bool, bool]:
+    """
+    オブジェクトが画面内にあるか判定する関数
+    引数：こうかとんRectまたは爆弾Rect
+    戻り値：横方向と縦方向の判定結果
+    画面内ならTrue、画面外ならFalse
+    """
+    yoko, tate = True, True
+
+    if obj_rct.left < 0 or WIDTH < obj_rct.right:
+        yoko = False
+
+    if obj_rct.top < 0 or HEIGHT < obj_rct.bottom:
+        tate = False
+
+    return yoko, tate
 
 
 def main():
@@ -59,10 +79,26 @@ def main():
                 sum_mv[1] += delta[1]
 
         kk_rct.move_ip(sum_mv)
+
+        # 練習3：こうかとんの画面外判定
+        if not all(check_bound(kk_rct)):
+            kk_rct.move_ip(-sum_mv[0], -sum_mv[1])
+
         screen.blit(kk_img, kk_rct)
 
-        # 練習2：爆弾の移動と表示
+        # 練習2：爆弾の移動
         bb_rct.move_ip(vx, vy)
+
+        # 練習3：爆弾の反射
+        yoko, tate = check_bound(bb_rct)
+
+        if not yoko:
+            vx = -vx
+
+        if not tate:
+            vy = -vy
+
+        bb_rct.clamp_ip(screen.get_rect())
         screen.blit(bb_img, bb_rct)
 
         pg.display.update()
